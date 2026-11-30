@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>OefenAPI getest met ZAP 2.17.0 via MCP (23 oktober 2026)</title>
+<style>
+  html, body {
+    margin: 0;
+    background: #fff;
+    color: #1a1a1a;
+    font-family: system-ui, "Segoe UI", sans-serif;
+  }
+  .page {
+    box-sizing: border-box;
+    width: 1200px;
+    padding: 22px 24px 18px;
+  }
+  h1 {
+    font-size: 20px;
+    font-weight: 650;
+    line-height: 1.3;
+    margin: 0 0 14px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  th, td {
+    border: 1px solid #c8c8c8;
+    padding: 6px 7px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #f4f4f4;
+    font-weight: 650;
+  }
+  code {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 12px;
+  }
+  .ja { color: #0b7a32; font-weight: 700; }
+  .nee { color: #c41818; font-weight: 700; }
+  p {
+    margin: 12px 0 0;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>OefenAPI getest met ZAP 2.17.0 via MCP (23 oktober 2026)</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Nr</th>
+        <th>Kwetsbaarheid</th>
+        <th>Endpoint</th>
+        <th>Gevonden door ZAP? (ja / nee / alleen met eigen request)</th>
+        <th>Handmatig gevonden?</th>
+        <th>CVSS 3.1 (score en ernst)</th>
+        <th>Met SecureMode aan (statuscode)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>client van een ander account op te vragen (API1)</td>
+        <td><code>GET /api/clients/{id}</code></td>
+        <td><span class="nee">nee</span></td>
+        <td><span class="ja">ja</span></td>
+        <td>6.5</td>
+        <td>404</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>role van een andere user te zetten (API3)</td>
+        <td><code>PUT /api/users/{id}</code></td>
+        <td><span class="nee">nee</span></td>
+        <td><span class="ja">ja</span></td>
+        <td>6.5</td>
+        <td>404</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>login verraadt of de gebruiker bestaat (API2)</td>
+        <td><code>POST /api/login</code></td>
+        <td><span class="nee">nee</span></td>
+        <td><span class="ja">ja</span></td>
+        <td>5.3</td>
+        <td>401 en 429</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>pageSize heeft geen maximum (API4)</td>
+        <td><code>GET /api/bulkdata</code></td>
+        <td><span class="nee">nee</span></td>
+        <td><span class="ja">ja</span></td>
+        <td>4.3</td>
+        <td>400</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>user verwijderen zonder admin-rol (API5)</td>
+        <td><code>DELETE /api/admin/users/{id}</code></td>
+        <td><span class="nee">nee</span></td>
+        <td><span class="ja">ja</span></td>
+        <td>8.1</td>
+        <td>403</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td>search geeft een SQL-fout (SQL-injectie)</td>
+        <td><code>GET /api/clients?search=</code></td>
+        <td><span class="ja">ja</span></td>
+        <td></td>
+        <td>4.3</td>
+        <td>200</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td>geen security headers, open CORS, stacktrace in een fout (API8)</td>
+        <td><code>GET /</code> met een Origin-header</td>
+        <td>deels</td>
+        <td></td>
+        <td>5.3</td>
+        <td>200</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>ZAP vond 1 van de 7 zelf (SQL-injectie, alert 40018). Vijf punten niet. API8 deels. Met SecureMode true staan API1, API3, API4 en API5 in bevindingen.md als dicht, de login als dezelfde fouttekst en 429, search als geen 500, en API8 als dicht voor de headers en CORS.</p>
+</div>
+</body>
+</html>
