@@ -89,9 +89,3 @@ Wachtwoorden, tokens en request-bodies komen niet in dit bestand. Het volledige 
 `scripts/requests.ps1` stuurt een paar gewone requests via die proxy, met de header `X-Test-Run`. ZAP moet dan aan staan, anders komt curl er niet door.
 
 Voor requests die je in ZAP zelf opbouwt: haal eerst een token op via `POST /api/login` en zet de header `Authorization: Bearer <token>` erop.
-
-## Vastleggen van je tests
-
-- `docs/testplan.md` vul je in voordat je test.
-- `docs/testlog.md` vul je tijdens het testen.
-- `docs/bevindingen.md` is het sjabloon per bevinding.
